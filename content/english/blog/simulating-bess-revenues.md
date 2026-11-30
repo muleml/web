@@ -22,7 +22,7 @@ Although the discussion focuses on Italy, the proposed methodology can also be a
 
 ## The Italian market from a modeling perspective
 
-Consider a 10 MW, 40 MWh BESS. We assume that the system can deliver its full rated power, while bearing in mind that, in a real installation, available power and energy also depend on the batteries’ condition and operating conditions.
+Consider a 10 MW, 40 MWh BESS. We assume that the system can deliver its full rated power, while bearing in mind that, in a real installation, available power and energy also depend on the batteries’ state and operating conditions.
 
 Let’s follow it through a trading day. For clarity, we consider a one-hour interval, while recognizing that the Italian market also uses products and schedules with 15-minute resolution.
 
@@ -35,7 +35,7 @@ To understand what the BESS can do between 18:00 and 19:00, we need to reconstru
   width="1600x"
 >}}
 
-**The initial position is established the day before delivery.** In the Day-Ahead Market (DAM, known as MGP in Italy), the operator submits offers based on price forecasts and the expected state of charge. Prices and accepted quantities are only known once the auction results are available. Suppose the outcome leads to a scheduled grid injection of 8 MW between 18:00 and 19:00. From that point on, the executed trade enters the financial accounts, and the injection schedule becomes the reference for subsequent decisions.
+**The initial position is established the day before delivery.** In the Day-Ahead Market (DAM, known as MGP in Italy), the operator submits offers based on price forecasts and the expected state of charge. Prices and accepted quantities are only known once the auction results are available. Suppose the outcome leads to a scheduled grid injection of 8 MW between 18:00 and 19:00. From that point on, the trade is included in the margin calculation, and the injection schedule becomes the reference for subsequent decisions.
 
 **As delivery approaches, the position can change.** In the Intraday Market (IDM, known as MI in Italy), the operator can reduce the scheduled injection by buying back some of the energy already sold, for example if the BESS has less energy available than expected. At the same time, if a reserve commitment has already been made, any change to the schedule must preserve the power and energy needed to meet it. Intraday trading sessions and service procurement processes overlap. The model therefore needs to track the deadlines for each individual product.
 
@@ -43,7 +43,7 @@ To understand what the BESS can do between 18:00 and 19:00, we need to reconstru
 
 {{< single-image
   src="images/blog/ricavi-bess/frequenza-riserve-en.png"
-  alt="Frequency response and the intervention of FCR, aFRR, and mFRR reserves"
+  alt="Frequency response and the response of FCR, aFRR, and mFRR reserves"
   class="img-fluid rounded-lg d-block mx-auto"
   width="1600x"
 >}}
